@@ -1,0 +1,363 @@
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.button-primary {
+  background-color: var(--color-primary-500);
+  color: white;
+}
+
+.button-primary:hover, .button-primary:focus {
+  background-color: var(--color-primary-600);
+}
+
+.button-primary:active {
+  background-color: var(--color-primary-700);
+}
+
+.button-secondary {
+  background-color: white;
+  color: var(--color-neutral-700);
+  border: 1px solid var(--color-neutral-300);
+}
+
+.button-secondary:hover, .button-secondary:focus {
+  background-color: var(--color-neutral-100);
+  border-color: var(--color-neutral-400);
+}
+
+.button-secondary:active {
+  background-color: var(--color-neutral-200);
+}
+
+.button-danger {
+  background-color: var(--color-error-500);
+  color: white;
+}
+
+.button-danger:hover, .button-danger:focus {
+  background-color: var(--color-error-600);
+}
+
+.button-danger:active {
+  background-color: var(--color-error-700);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--border-radius-full);
+  background: transparent;
+  border: none;
+  color: var(--color-neutral-600);
+  transition: all var(--transition-fast);
+}
+
+.icon-button:hover, .icon-button:focus {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+
+.icon-button:active {
+  background-color: var(--color-neutral-200);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-present {
+  background-color: var(--color-success-50);
+  color: var(--color-success-700);
+}
+
+.status-absent {
+  background-color: var(--color-error-50);
+  color: var(--color-error-700);
+}
+
+.status-late {
+  background-color: var(--color-warning-50);
+  color: var(--color-warning-700);
+}
+
+.status-excused {
+  background-color: var(--color-secondary-50);
+  color: var(--color-secondary-700);
+}
+
+/* Attendance Actions */
+.attendance-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.attendance-button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-full);
+  border: 2px solid var(--color-neutral-300);
+  background-color: white;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.attendance-button.active {
+  border-width: 0;
+}
+
+.attendance-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.attendance-button.active::before {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-full);
+}
+
+.present-button.active {
+  border-color: var(--status-present);
+  color: white;
+}
+
+.present-button.active::before {
+  background-color: var(--status-present);
+}
+
+.absent-button.active {
+  border-color: var(--status-absent);
+  color: white;
+}
+
+.absent-button.active::before {
+  background-color: var(--status-absent);
+}
+
+.late-button.active {
+  border-color: var(--status-late);
+  color: white;
+}
+
+.late-button.active::before {
+  background-color: var(--status-late);
+}
+
+.excused-button.active {
+  border-color: var(--status-excused);
+  color: white;
+}
+
+.excused-button.active::before {
+  background-color: var(--status-excused);
+}
+
+/* Student Actions */
+.student-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Notes button */
+.notes-button {
+  color: var(--color-neutral-500);
+  transition: color var(--transition-fast);
+}
+
+.notes-button:hover {
+  color: var(--color-primary-500);
+}
+
+.notes-button.has-notes {
+  color: var(--color-primary-500);
+}
+
+/* Edit Button */
+.edit-button {
+  color: var(--color-secondary-500);
+  transition: color var(--transition-fast);
+}
+
+.edit-button:hover {
+  color: var(--color-secondary-700);
+}
+
+/* Delete Button */
+.delete-button {
+  color: var(--color-error-500);
+  transition: color var(--transition-fast);
+}
+
+.delete-button:hover {
+  color: var(--color-error-700);
+}
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  background-color: white;
+  border-radius: var(--border-radius-lg);
+  width: 500px;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.modal.active .modal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.close-button {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-neutral-500);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.close-button:hover {
+  color: var(--color-neutral-800);
+}
+
+.modal-body {
+  padding: var(--space-3);
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: var(--space-3);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-700);
+}
+
+.form-group input, 
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Custom Select */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select select {
+  appearance: none;
+  width: 100%;
+  background-color: white;
+}
+
+.custom-select::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid var(--color-neutral-600);
+  pointer-events: none;
+}

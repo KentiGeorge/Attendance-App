@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Student Attendance</h1>
+      <div class="current-time">
+        <div class="time-display">
+          <span id="currentTime"></span>
+          <span id="currentClass" class="current-class"></span>
+        </div>
+        <span id="attendanceStatus" class="attendance-status"></span>
+      </div>
+      <div class="date-navigation">
+        <button id="prevDate" class="nav-button">Previous Day</button>
+        <input type="date" id="attendanceDate" class="date-input">
+        <button id="nextDate" class="nav-button">Next Day</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card present-stat">
+        <h3 class="stat-title">Present</h3>
+        <p class="stat-value" id="presentCount">0</p>
+      </div>
+      <div class="stat-card absent-stat">
+        <h3 class="stat-title">Absent</h3>
+        <p class="stat-value" id="absentCount">0</p>
+      </div>
+      <div class="stat-card late-stat">
+        <h3 class="stat-title">Late</h3>
+        <p class="stat-value" id="lateCount">0</p>
+      </div>
+      <div class="stat-card total-stat">
+        <h3 class="stat-title">Total Students</h3>
+        <p class="stat-value" id="totalCount">3</p>
+      </div>
+    </section>
+
+    <div class="actions-bar">
+      <button id="registerStudent" class="action-button">Register New Student</button>
+    </div>
+
+    <section class="attendance-list">
+      <div class="student-row">
+        <div class="student-info">
+          <h3>John Doe</h3>
+          <p>ID: 001</p>
+        </div>
+        
+        <div class="attendance-actions">
+          <button class="attendance-button present-button" title="Mark as Present">P</button>
+          <button class="attendance-button absent-button" title="Mark as Absent">A</button>
+          <button class="attendance-button late-button" title="Mark as Late">L</button>
+        </div>
+      </div>
+
+      <div class="student-row">
+        <div class="student-info">
+          <h3>Jane</h3>
+          <p>ID: 002</p>
+        </div>
+        
+        <div class="attendance-actions">
+          <button class="attendance-button present-button" title="Mark as Present">P</button>
+          <button class="attendance-button absent-button" title="Mark as Absent">A</button>
+          <button class="attendance-button late-button" title="Mark as Late">L</button>
+        </div>
+      </div>
+
+      <div class="student-row">
+        <div class="student-info">
+          <h3>Michael</h3>
+          <p>ID: 003</p>
+        </div>
+        
+        <div class="attendance-actions">
+          <button class="attendance-button present-button" title="Mark as Present">P</button>
+          <button class="attendance-button absent-button" title="Mark as Absent">A</button>
+          <button class="attendance-button late-button" title="Mark as Late">L</button>
+        </div>
+      </div>
+
+      <div class="student-row">
+        <div class="student-info">
+          <h3>Sarah</h3>
+          <p>ID: 004</p>
+        </div>
+        
+        <div class="attendance-actions">
+          <button class="attendance-button present-button" title="Mark as Present">P</button>
+          <button class="attendance-button absent-button" title="Mark as Absent">A</button>
+          <button class="attendance-button late-button" title="Mark as Late">L</button>
+        </div>
+      </div>
+
+      <div class="student-row">
+        <div class="student-info">
+          <h3>Promise</h3>
+          <p>ID: 005</p>
+        </div>
+        
+        <div class="attendance-actions">
+          <button class="attendance-button present-button" title="Mark as Present">P</button>
+          <button class="attendance-button absent-button" title="Mark as Absent">A</button>
+          <button class="attendance-button late-button" title="Mark as Late">L</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Registration Modal -->
+  <div id="registrationModal" class="modal">
+    <div class="modal-content">
+      <h2>Register New Student</h2>
+      <form id="registrationForm">
+        <div class="form-group">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" required>
+        </div>
+        <div class="form-group">
+          <label for="studentEmail">Email</label>
+          <input type="email" id="studentEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="studentId">Student ID</label>
+          <input type="text" id="studentId" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button-secondary" id="cancelRegistration">Cancel</button>
+          <button type="submit" class="button-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">
+    <div class="toast-content">
+      <span class="toast-icon"></span>
+      <span id="toastMessage"></span>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

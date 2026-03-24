@@ -1,0 +1,191 @@
+/* General Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Button Hover Animations */
+.button {
+  position: relative;
+  overflow: hidden;
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.button:active::after {
+  opacity: 1;
+  animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(40, 40);
+    opacity: 0;
+  }
+}
+
+/* Attendance Button Animations */
+.attendance-button.active {
+  animation: pulse 0.4s ease-in-out;
+}
+
+/* Table Row Animations */
+.attendance-table tbody tr {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Stats Card Animations */
+.stat-card {
+  animation: slideUp 0.4s ease-out;
+  animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Status Change Animation */
+@keyframes statusChange {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.status-badge.animate {
+  animation: statusChange 0.3s ease-out;
+}
+
+/* Modal Animations */
+.modal.active {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal.active .modal-content {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Toast Animation */
+.toast.show {
+  animation: slideUp 0.3s ease-out;
+}
+
+/* Search Input Animation */
+.search-container input:focus {
+  animation: pulse 0.3s ease-out;
+}
+
+/* Date Change Animation */
+@keyframes dateChange {
+  0% {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.date-selector.animate-prev .current-date {
+  animation: dateChange 0.3s ease-out reverse;
+}
+
+.date-selector.animate-next .current-date {
+  animation: dateChange 0.3s ease-out;
+}
+
+/* Empty State Animation */
+.empty-state {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.empty-state svg {
+  animation: pulse 2s infinite ease-in-out;
+}

@@ -1,0 +1,193 @@
+/* Responsive Styles */
+
+/* Large Screens (Default) */
+/* Styles are already defined in main.css */
+
+/* Medium screens (Tablets) */
+@media screen and (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .header-content {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+  
+  .main-content {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+  
+  .header-actions {
+    gap: var(--space-1);
+  }
+  
+  .button {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .search-container {
+    width: 200px;
+  }
+  
+  /* Adjustments for attendance table */
+  .attendance-table th, 
+  .attendance-table td {
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
+/* Small screens (Mobile Landscape) */
+@media screen and (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+  
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+  
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .search-container {
+    width: 100%;
+    order: 3;
+  }
+  
+  #addStudentBtn {
+    margin-left: auto;
+  }
+  
+  .attendance-table-container {
+    overflow-x: auto;
+  }
+  
+  .attendance-table {
+    min-width: 650px;
+  }
+  
+  /* Responsive modal */
+  .modal-content {
+    width: calc(100% - 2rem);
+    max-height: calc(100% - 4rem);
+  }
+}
+
+/* Extra small screens (Mobile Portrait) */
+@media screen and (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  
+  .header-actions {
+    gap: var(--space-1);
+  }
+  
+  .button svg {
+    margin-right: 0;
+  }
+  
+  .button-text {
+    display: none;
+  }
+  
+  #exportBtn, #addStudentBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  
+  .date-selector {
+    gap: var(--space-1);
+  }
+  
+  .modal-header {
+    padding: var(--space-2);
+  }
+  
+  .modal-body {
+    padding: var(--space-2);
+  }
+  
+  .attendance-table {
+    min-width: 600px;
+  }
+  
+  /* Show only important columns on very small screens */
+  .attendance-table th:nth-child(4),
+  .attendance-table td:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Add a tablet-only class for specific tablet optimizations */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .tablet-only {
+    display: block;
+  }
+  
+  .mobile-only {
+    display: none;
+  }
+}
+
+/* Add a mobile-only class for mobile-specific elements */
+@media screen and (max-width: 480px) {
+  .mobile-only {
+    display: block;
+  }
+  
+  .tablet-only {
+    display: none;
+  }
+  
+  .desktop-only {
+    display: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .app-header,
+  .header-actions,
+  .student-actions,
+  .form-actions {
+    display: none;
+  }
+  
+  .main-content {
+    padding: 0;
+  }
+  
+  .stats-section,
+  .date-section {
+    margin-bottom: var(--space-2);
+  }
+  
+  .attendance-table-container {
+    box-shadow: none;
+  }
+  
+  .attendance-table th,
+  .attendance-table td {
+    padding: 0.25rem 0.5rem;
+    font-size: 10pt;
+  }
+  
+  .attendance-table {
+    border: 1px solid #ddd;
+  }
+}
